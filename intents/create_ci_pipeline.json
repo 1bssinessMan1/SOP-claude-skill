@@ -1,0 +1,61 @@
+{
+    "intent": "create_ci_pipeline",
+    "description": "生成 CI/CD 基线 pipeline（构建、测试、扫描、部署阶段）对应 GitHub Actions / GitLab CI / Jenkins",
+    "category": "持续集成",
+    "priority": 6,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "language"
+        ],
+        "properties": {
+            "language": {
+                "type": "string",
+                "description": "编程语言"
+            },
+            "test_command": {
+                "type": "string",
+                "description": "测试命令"
+            },
+            "build_command": {
+                "type": "string",
+                "description": "构建命令"
+            },
+            "deploy_command": {
+                "type": "string",
+                "description": "部署命令"
+            },
+            "container_registry": {
+                "type": "string",
+                "description": "容器镜像仓库",
+                "examples": [
+                    "docker.io",
+                    "gcr.io",
+                    "ecr.aws"
+                ]
+            }
+        }
+    },
+    "example_prompt": "生成 GitHub Actions workflow YAML：build->test->scan->publish->deploy，stack={language}，测试命令={test_command}，构建命令={build_command}，部署命令={deploy_command}，推送到 registry={container_registry}。加入 code scanning (SAST) 步骤。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "CI 配置文件列表"
+            }
+        }
+    },
+    "output_example": {
+        "files": [
+            {
+                "path": ".github/workflows/ci.yml",
+                "content": "name: CI/CD Pipeline\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n..."
+            }
+        ]
+    }
+}

@@ -1,0 +1,46 @@
+{
+    "intent": "generate_cost_estimate",
+    "description": "基于部署架构估算云资源成本并给出优化建议",
+    "category": "成本管理",
+    "priority": 22,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "infra_components"
+        ],
+        "properties": {
+            "infra_components": {
+                "type": "array",
+                "description": "基础设施组件列表"
+            },
+            "expected_traffic": {
+                "type": "string",
+                "description": "预期流量描述"
+            },
+            "region": {
+                "type": "string",
+                "description": "云服务区域",
+                "examples": [
+                    "us-east-1",
+                    "eu-west-1",
+                    "ap-northeast-1",
+                    "cn-shanghai"
+                ]
+            }
+        }
+    },
+    "example_prompt": "根据以下基础设施组件与预期流量估算每月云上成本并给出优化建议：{infra_components}；流量：{expected_traffic}；region={region}。输出成本明细表与优化建议。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "cost_table_markdown": {
+                "type": "string",
+                "description": "成本明细表 markdown"
+            },
+            "recommendations": {
+                "type": "array",
+                "description": "优化建议列表"
+            }
+        }
+    }
+}

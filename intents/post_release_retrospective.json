@@ -1,0 +1,40 @@
+{
+    "intent": "post_release_retrospective",
+    "description": "自动化复盘模板，生成改进项、责任人、时间表、技术债务条目",
+    "category": "发布",
+    "priority": 18,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "release_notes"
+        ],
+        "properties": {
+            "release_notes": {
+                "type": "string",
+                "description": "发布说明"
+            },
+            "incident_logs": {
+                "type": "array",
+                "description": "事故日志列表"
+            },
+            "metrics": {
+                "type": "object",
+                "description": "发布相关指标"
+            }
+        }
+    },
+    "example_prompt": "根据发布说明、事故日志与指标生成本次发布的复盘：问题、根因分析、改进项（含负责人与截止日）、技术债务清单。输出 markdown 与 action items JSON。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "retrospective_markdown": {
+                "type": "string",
+                "description": "复盘报告 markdown"
+            },
+            "actions": {
+                "type": "array",
+                "description": "行动项列表"
+            }
+        }
+    }
+}

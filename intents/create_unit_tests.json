@@ -1,0 +1,51 @@
+{
+    "intent": "create_unit_tests",
+    "description": "为指定函数/模块生成单元测试（覆盖正/负例、边界、mock 示例）",
+    "category": "测试",
+    "priority": 9,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "language",
+            "target_code"
+        ],
+        "properties": {
+            "language": {
+                "type": "string",
+                "description": "编程语言"
+            },
+            "test_framework": {
+                "type": "string",
+                "description": "测试框架",
+                "examples": [
+                    "jest",
+                    "pytest",
+                    "junit",
+                    "go-test"
+                ]
+            },
+            "target_code": {
+                "type": "string",
+                "description": "目标源代码"
+            }
+        }
+    },
+    "example_prompt": "使用 {test_framework} 为以下代码生成单元测试（包括边界与错误路径）：\n{target_code}\n输出 test files[] 和 coverage baseline 建议。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "测试文件列表"
+            },
+            "coverage_report_stub": {
+                "type": "object",
+                "description": "覆盖率基线建议"
+            }
+        }
+    }
+}

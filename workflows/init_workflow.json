@@ -1,0 +1,224 @@
+{
+    "name": "init_workflow",
+    "description": "项目初始化完整工作流 - 从零开始搭建完整的项目骨架",
+    "version": "1.0.0",
+    "steps": [
+        {
+            "order": 1,
+            "intent": "init_project",
+            "description": "初始化项目总体骨架与交付清单",
+            "required": true,
+            "input_mapping": {
+                "project_name": "${workflow.project_name}",
+                "description": "${workflow.description}",
+                "language": "${workflow.language}",
+                "framework": "${workflow.framework}",
+                "database": "${workflow.database}",
+                "deployment_target": "${workflow.deployment_target}",
+                "project_scale": "${workflow.project_scale}",
+                "compliance": "${workflow.compliance}"
+            },
+            "output_vars": [
+                "project_config",
+                "initial_files"
+            ]
+        },
+        {
+            "order": 2,
+            "intent": "init_repository",
+            "description": "生成仓库初始化文件与配置",
+            "required": true,
+            "input_mapping": {
+                "repo_name": "${workflow.project_name}",
+                "license_type": "MIT",
+                "branch_strategy": "github-flow",
+                "ci_provider": "github-actions"
+            },
+            "output_vars": [
+                "repo_files"
+            ]
+        },
+        {
+            "order": 3,
+            "intent": "create_architecture_diagram",
+            "description": "生成系统架构图与组件说明",
+            "required": true,
+            "input_mapping": {
+                "use_cases": "${workflow.use_cases}",
+                "non_functional_requirements": "${workflow.nfr}",
+                "scale": "${workflow.project_scale}",
+                "persistence_needs": "${workflow.database}"
+            },
+            "output_vars": [
+                "architecture"
+            ]
+        },
+        {
+            "order": 4,
+            "intent": "generate_api_spec",
+            "description": "生成 OpenAPI 3.0 规范",
+            "required": false,
+            "condition": "${workflow.has_api == true}",
+            "input_mapping": {
+                "endpoints_description": "${workflow.api_description}",
+                "auth_scheme": "${workflow.auth_scheme || 'jwt'}"
+            },
+            "output_vars": [
+                "openapi"
+            ]
+        },
+        {
+            "order": 5,
+            "intent": "create_ci_pipeline",
+            "description": "生成 CI/CD pipeline 配置",
+            "required": true,
+            "input_mapping": {
+                "language": "${workflow.language}",
+                "test_command": "npm test",
+                "build_command": "npm run build",
+                "deploy_command": "npm run deploy",
+                "container_registry": "docker.io"
+            },
+            "output_vars": [
+                "ci_files"
+            ]
+        },
+        {
+            "order": 6,
+            "intent": "generate_dockerfile",
+            "description": "生成 Dockerfile 与 docker-compose",
+            "required": true,
+            "input_mapping": {
+                "language": "${workflow.language}",
+                "framework": "${workflow.framework}",
+                "base_image_preferences": "alpine"
+            },
+            "output_vars": [
+                "docker_files"
+            ]
+        },
+        {
+            "order": 7,
+            "intent": "scaffold_module",
+            "description": "生成核心模块样板代码",
+            "required": false,
+            "condition": "${workflow.modules != null}",
+            "loop": "${workflow.modules}",
+            "input_mapping": {
+                "module_name": "${loop.item.name}",
+                "language": "${workflow.language}",
+                "framework": "${workflow.framework}",
+                "responsibilities": "${loop.item.responsibilities}"
+            },
+            "output_vars": [
+                "module_files"
+            ]
+        },
+        {
+            "order": 8,
+            "intent": "create_unit_tests",
+            "description": "生成单元测试",
+            "required": false,
+            "depends_on": [
+                7
+            ],
+            "input_mapping": {
+                "language": "${workflow.language}",
+                "test_framework": "${workflow.test_framework}",
+                "target_code": "${step.7.module_files}"
+            },
+            "output_vars": [
+                "test_files"
+            ]
+        },
+        {
+            "order": 9,
+            "intent": "create_monitoring_dashboard",
+            "description": "生成监控仪表盘配置",
+            "required": false,
+            "input_mapping": {
+                "services": [
+                    "${workflow.project_name}"
+                ],
+                "key_metrics": [
+                    "latency",
+                    "error_rate",
+                    "throughput"
+                ],
+                "alert_policy": "standard"
+            },
+            "output_vars": [
+                "monitoring_files"
+            ]
+        },
+        {
+            "order": 10,
+            "intent": "generate_runbook",
+            "description": "生成运维手册",
+            "required": true,
+            "input_mapping": {
+                "service_name": "${workflow.project_name}",
+                "critical_paths": "${workflow.critical_paths}",
+                "contacts": "${workflow.contacts}"
+            },
+            "output_vars": [
+                "runbook"
+            ]
+        }
+    ],
+    "workflow_inputs": {
+        "project_name": {
+            "type": "string",
+            "required": true,
+            "description": "项目名称"
+        },
+        "description": {
+            "type": "string",
+            "required": true,
+            "description": "项目描述"
+        },
+        "language": {
+            "type": "string",
+            "required": true,
+            "description": "编程语言"
+        },
+        "framework": {
+            "type": "string",
+            "required": false,
+            "description": "开发框架"
+        },
+        "database": {
+            "type": "string",
+            "required": false,
+            "description": "数据库"
+        },
+        "deployment_target": {
+            "type": "string",
+            "required": false,
+            "default": "kubernetes",
+            "description": "部署目标"
+        },
+        "project_scale": {
+            "type": "enum",
+            "values": [
+                "small",
+                "medium",
+                "large"
+            ],
+            "default": "medium",
+            "description": "项目规模"
+        },
+        "compliance": {
+            "type": "array",
+            "required": false,
+            "description": "合规要求"
+        }
+    },
+    "execution_options": {
+        "allow_interrupt": true,
+        "dry_run": true,
+        "preview_mode": true,
+        "auto_write_files": false,
+        "require_approval_before_write": true
+    }
+}

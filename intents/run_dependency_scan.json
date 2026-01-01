@@ -1,0 +1,46 @@
+{
+    "intent": "run_dependency_scan",
+    "description": "生成依赖漏洞检查报告模板、自动化集成（Dependabot/Snyk）配置与修复建议",
+    "category": "安全",
+    "priority": 11,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "package_manifest"
+        ],
+        "properties": {
+            "package_manifest": {
+                "type": "string",
+                "description": "包依赖清单内容（如 package.json, requirements.txt）"
+            },
+            "platform": {
+                "type": "string",
+                "description": "平台类型",
+                "examples": [
+                    "npm",
+                    "pip",
+                    "maven",
+                    "go"
+                ]
+            }
+        }
+    },
+    "example_prompt": "为以下依赖清单生成漏洞扫描报告模板，并给出升级/修复建议和 Dependabot config：\n{package_manifest}。输出 markdown + .github/dependabot.yml。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "report_markdown": {
+                "type": "string",
+                "description": "漏洞扫描报告模板"
+            },
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "配置文件列表"
+            }
+        }
+    }
+}

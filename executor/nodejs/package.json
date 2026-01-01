@@ -1,0 +1,20 @@
+{
+    "name": "sop-skill-executor",
+    "version": "1.0.0",
+    "description": "SOP Skill 执行引擎 - Node.js 版本",
+    "main": "executor.js",
+    "bin": {
+        "sop": "./cli.js"
+    },
+    "scripts": {
+        "test": "node cli.js --help"
+    },
+    "keywords": [
+        "sop",
+        "skill",
+        "code-generation",
+        "scaffolding"
+    ],
+    "author": "",
+    "license": "MIT"
+}

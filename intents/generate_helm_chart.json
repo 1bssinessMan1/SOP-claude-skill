@@ -1,0 +1,49 @@
+{
+    "intent": "generate_helm_chart",
+    "description": "生成 Helm chart scaffold（values.yaml, templates/*）、Kustomize 或 Kubernetes manifests",
+    "category": "Kubernetes",
+    "priority": 13,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "service_name",
+            "image"
+        ],
+        "properties": {
+            "service_name": {
+                "type": "string",
+                "description": "服务名称"
+            },
+            "image": {
+                "type": "string",
+                "description": "容器镜像"
+            },
+            "ports": {
+                "type": "array",
+                "description": "端口列表"
+            },
+            "env_vars": {
+                "type": "object",
+                "description": "环境变量"
+            },
+            "resources": {
+                "type": "object",
+                "description": "资源配置（CPU、内存）"
+            }
+        }
+    },
+    "example_prompt": "生成 Helm chart for {service_name}，image={image}，ports={ports}，env={env_vars}，resources={resources}。输出 files[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "Helm chart 文件列表"
+            }
+        }
+    }
+}

@@ -1,0 +1,40 @@
+{
+    "intent": "generate_ui_style_check",
+    "description": "检查 UI 设计风格一致性并生成修正建议（颜色、字体、组件库对齐）",
+    "category": "UI/UX",
+    "priority": 19,
+    "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+            "figma_links_or_style_guide": {
+                "type": "string",
+                "description": "Figma 链接或设计规范描述"
+            },
+            "component_library": {
+                "type": "string",
+                "description": "组件库名称",
+                "examples": [
+                    "antd",
+                    "material-ui",
+                    "chakra-ui",
+                    "tailwind"
+                ]
+            }
+        }
+    },
+    "example_prompt": "基于 Figma 链接和组件库检查 UI 风格一致性，输出问题清单与修复建议（色彩、排版、间距、按钮/表单 一致性）。输出 markdown + suggested CSS snippets.",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "report_markdown": {
+                "type": "string",
+                "description": "UI 检查报告 markdown"
+            },
+            "css_snippets": {
+                "type": "array",
+                "description": "建议的 CSS 代码片段"
+            }
+        }
+    }
+}

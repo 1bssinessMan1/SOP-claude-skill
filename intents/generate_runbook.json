@@ -1,0 +1,36 @@
+{
+    "intent": "generate_runbook",
+    "description": "生成运维 runbook：常见故障、排查步骤、恢复步骤、联系人与 SLA",
+    "category": "运维",
+    "priority": 15,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "service_name"
+        ],
+        "properties": {
+            "service_name": {
+                "type": "string",
+                "description": "服务名称"
+            },
+            "critical_paths": {
+                "type": "array",
+                "description": "关键流程列表"
+            },
+            "contacts": {
+                "type": "array",
+                "description": "联系人列表"
+            }
+        }
+    },
+    "example_prompt": "为 {service_name} 生成 runbook，关键流程：{critical_paths}。包括故障分类、检测命令、回滚步骤与联系方式。输出 markdown.",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "runbook_markdown": {
+                "type": "string",
+                "description": "运维手册 markdown"
+            }
+        }
+    }
+}

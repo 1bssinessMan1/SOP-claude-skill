@@ -1,0 +1,44 @@
+{
+    "intent": "generate_dr_plan",
+    "description": "灾难恢复计划（RTO/RPO、备份流程、演练计划、恢复步骤）",
+    "category": "运维",
+    "priority": 17,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "critical_services"
+        ],
+        "properties": {
+            "critical_services": {
+                "type": "array",
+                "description": "关键服务列表"
+            },
+            "rto_targets": {
+                "type": "string",
+                "description": "RTO 目标"
+            },
+            "rpo_targets": {
+                "type": "string",
+                "description": "RPO 目标"
+            },
+            "backup_locations": {
+                "type": "array",
+                "description": "备份位置列表"
+            }
+        }
+    },
+    "example_prompt": "为关键服务 {critical_services} 生成 DR 计划：RTO={rto_targets}，RPO={rpo_targets}，备份位置：{backup_locations}。包含演练步骤与验证清单。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "dr_plan_markdown": {
+                "type": "string",
+                "description": "灾难恢复计划 markdown"
+            },
+            "runbook_tasks": {
+                "type": "array",
+                "description": "恢复任务列表"
+            }
+        }
+    }
+}

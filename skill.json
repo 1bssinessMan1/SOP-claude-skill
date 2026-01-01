@@ -1,0 +1,123 @@
+{
+    "name": "SOP Skill",
+    "version": "1.0.0",
+    "description": "软件开发生命周期（SDLC）Intent 集合 - 从项目初始化到发布后复盘的完整工具集",
+    "author": "Your Name",
+    "license": "MIT",
+    "intents": [
+        "init_project",
+        "generate_prd",
+        "create_architecture_diagram",
+        "generate_api_spec",
+        "init_repository",
+        "create_ci_pipeline",
+        "generate_dockerfile",
+        "scaffold_module",
+        "create_unit_tests",
+        "run_static_analysis",
+        "run_dependency_scan",
+        "run_security_audit",
+        "generate_helm_chart",
+        "create_monitoring_dashboard",
+        "generate_runbook",
+        "create_release_notes",
+        "generate_dr_plan",
+        "post_release_retrospective",
+        "generate_ui_style_check",
+        "generate_accessibility_report",
+        "generate_i18n_plan",
+        "generate_cost_estimate"
+    ],
+    "common_parameters": {
+        "language": {
+            "type": "string",
+            "description": "编程语言",
+            "examples": [
+                "nodejs",
+                "python",
+                "go",
+                "java",
+                "rust"
+            ]
+        },
+        "framework": {
+            "type": "string",
+            "description": "开发框架",
+            "examples": [
+                "express",
+                "fastapi",
+                "gin",
+                "spring-boot",
+                "actix"
+            ]
+        },
+        "deployment_target": {
+            "type": "string",
+            "description": "部署目标",
+            "examples": [
+                "kubernetes",
+                "heroku",
+                "aws-lambda",
+                "docker-compose"
+            ]
+        },
+        "project_scale": {
+            "type": "enum",
+            "values": [
+                "small",
+                "medium",
+                "large"
+            ],
+            "description": "项目规模"
+        },
+        "compliance": {
+            "type": "array",
+            "items": "string",
+            "description": "合规要求",
+            "examples": [
+                "gdpr",
+                "pci",
+                "hipaa",
+                "sox",
+                "none"
+            ]
+        }
+    },
+    "output_standard": {
+        "status": "success | error",
+        "human_readable": "markdown 格式的可读内容",
+        "artifacts": {
+            "description": "生成的文件列表",
+            "format": [
+                {
+                    "path": "文件路径",
+                    "content": "文件内容",
+                    "language": "文件语言",
+                    "executable": "是否可执行"
+                }
+            ]
+        },
+        "metadata": {
+            "tags": "标签数组",
+            "estimated_time": "预估耗时"
+        }
+    },
+    "workflows": [
+        {
+            "name": "init_workflow",
+            "description": "项目初始化完整工作流",
+            "steps": [
+                "init_project",
+                "init_repository",
+                "create_architecture_diagram",
+                "generate_api_spec",
+                "create_ci_pipeline",
+                "generate_dockerfile",
+                "scaffold_module",
+                "create_unit_tests",
+                "create_monitoring_dashboard",
+                "generate_runbook"
+            ]
+        }
+    ]
+}

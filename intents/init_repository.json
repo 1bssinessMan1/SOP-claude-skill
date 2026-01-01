@@ -1,0 +1,61 @@
+{
+    "intent": "init_repository",
+    "description": "生成仓库初始化文件与配置（README, LICENSE, CONTRIBUTING, PR 模板, issue templates, branch strategy），并给出可执行脚本（gh cli/Terraform）",
+    "category": "版本控制",
+    "priority": 5,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "repo_name"
+        ],
+        "properties": {
+            "repo_name": {
+                "type": "string",
+                "description": "仓库名称"
+            },
+            "license_type": {
+                "type": "string",
+                "description": "许可证类型",
+                "examples": [
+                    "MIT",
+                    "Apache-2.0",
+                    "GPL-3.0",
+                    "BSD-3-Clause"
+                ]
+            },
+            "branch_strategy": {
+                "type": "string",
+                "description": "分支策略",
+                "examples": [
+                    "gitflow",
+                    "github-flow",
+                    "trunk-based"
+                ]
+            },
+            "ci_provider": {
+                "type": "string",
+                "description": "CI 提供商",
+                "examples": [
+                    "github-actions",
+                    "gitlab-ci",
+                    "jenkins",
+                    "circleci"
+                ]
+            }
+        }
+    },
+    "example_prompt": "为 {repo_name} 生成 README、LICENSE({license_type})、CONTRIBUTING、PR 模板、ISSUE 模板、branch strategy({branch_strategy})。输出 files[]。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "生成的仓库配置文件列表"
+            }
+        }
+    }
+}

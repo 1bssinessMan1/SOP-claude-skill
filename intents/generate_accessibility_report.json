@@ -1,0 +1,30 @@
+{
+    "intent": "generate_accessibility_report",
+    "description": "生成可访问性（a11y）检查清单与自动化测试建议（axe-core）",
+    "category": "UI/UX",
+    "priority": 20,
+    "input_schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+            "ui_pages_html_or_snapshots": {
+                "type": "string",
+                "description": "页面 HTML 或截图描述"
+            }
+        }
+    },
+    "example_prompt": "对以下页面截图/HTML 运行可访问性审查，生成问题清单、优先级与修复示例（aria, contrast, keyboard nav）。输出 markdown.",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "issues": {
+                "type": "array",
+                "description": "可访问性问题列表"
+            },
+            "report_markdown": {
+                "type": "string",
+                "description": "可访问性报告 markdown"
+            }
+        }
+    }
+}

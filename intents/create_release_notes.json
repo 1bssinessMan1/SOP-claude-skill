@@ -1,0 +1,39 @@
+{
+    "intent": "create_release_notes",
+    "description": "根据 PR 列表与变更生成格式化发布说明与变更日志（遵循 Conventional Commits）",
+    "category": "发布",
+    "priority": 16,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "pr_list",
+            "version"
+        ],
+        "properties": {
+            "pr_list": {
+                "type": "array",
+                "items": {
+                    "title": "string",
+                    "description": "string",
+                    "labels": "array",
+                    "author": "string"
+                },
+                "description": "PR 列表"
+            },
+            "version": {
+                "type": "string",
+                "description": "版本号"
+            }
+        }
+    },
+    "example_prompt": "基于下面 PR 列表生成 v{version} 的 release notes（概览、主要变更、迁移指南、已知问题）。\n{pr_list}",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "changelog_markdown": {
+                "type": "string",
+                "description": "变更日志 markdown"
+            }
+        }
+    }
+}

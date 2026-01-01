@@ -1,0 +1,49 @@
+{
+    "intent": "generate_dockerfile",
+    "description": "为服务生成高质量、多阶段 Dockerfile 与 docker-compose 示例以及镜像最佳实践说明",
+    "category": "容器化",
+    "priority": 7,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "language"
+        ],
+        "properties": {
+            "language": {
+                "type": "string",
+                "description": "编程语言"
+            },
+            "framework": {
+                "type": "string",
+                "description": "开发框架"
+            },
+            "base_image_preferences": {
+                "type": "string",
+                "description": "基础镜像偏好",
+                "examples": [
+                    "alpine",
+                    "slim",
+                    "distroless"
+                ]
+            },
+            "build_args": {
+                "type": "object",
+                "description": "构建参数"
+            }
+        }
+    },
+    "example_prompt": "生成适用于 {language}/{framework} 的多阶段 Dockerfile，支持 build args: {build_args}，并生成 docker-compose.override.yml。输出 files[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "Docker 相关文件列表"
+            }
+        }
+    }
+}

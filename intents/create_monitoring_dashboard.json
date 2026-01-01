@@ -1,0 +1,44 @@
+{
+    "intent": "create_monitoring_dashboard",
+    "description": "生成 Prometheus metrics 列表、Grafana dashboard JSON、告警规则与 SLO/SLI 建议",
+    "category": "可观测性",
+    "priority": 14,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "services"
+        ],
+        "properties": {
+            "services": {
+                "type": "array",
+                "description": "服务列表"
+            },
+            "key_metrics": {
+                "type": "array",
+                "description": "关键指标列表"
+            },
+            "alert_policy": {
+                "type": "string",
+                "description": "告警策略"
+            }
+        }
+    },
+    "example_prompt": "为服务 {services} 生成 Prometheus metric 名称与示例代码，Grafana dashboard JSON，及告警规则（基于 {alert_policy}）。输出 files[] + markdown.",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "监控配置文件列表"
+            },
+            "slos": {
+                "type": "array",
+                "description": "SLO/SLI 定义列表"
+            }
+        }
+    }
+}

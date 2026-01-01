@@ -1,0 +1,48 @@
+{
+    "intent": "generate_i18n_plan",
+    "description": "国际化与本地化策略（字符串管理、占位翻译、RTL 支持、CI 集成）",
+    "category": "国际化",
+    "priority": 21,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "languages_required"
+        ],
+        "properties": {
+            "languages_required": {
+                "type": "array",
+                "description": "目标语言列表",
+                "examples": [
+                    "en",
+                    "zh-CN",
+                    "ja",
+                    "ko",
+                    "es",
+                    "fr"
+                ]
+            },
+            "current_strings_file": {
+                "type": "string",
+                "description": "当前字符串文件内容"
+            }
+        }
+    },
+    "example_prompt": "为应用生成 i18n 计划：目标语言={languages_required}，当前字符串文件={current_strings_file}。输出翻译流程、格式、CI 集成建议与示例 scripts。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "plan_markdown": {
+                "type": "string",
+                "description": "国际化计划 markdown"
+            },
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "配置文件列表"
+            }
+        }
+    }
+}

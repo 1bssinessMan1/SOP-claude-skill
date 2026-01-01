@@ -1,0 +1,62 @@
+{
+    "intent": "create_architecture_diagram",
+    "description": "生成系统架构说明与可渲染的 PlantUML / Mermaid 源码，以及组件说明与非功能需求建议",
+    "category": "架构设计",
+    "priority": 3,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "use_cases"
+        ],
+        "properties": {
+            "use_cases": {
+                "type": "string",
+                "description": "系统用例描述"
+            },
+            "non_functional_requirements": {
+                "type": "string",
+                "description": "非功能需求描述"
+            },
+            "scale": {
+                "type": "enum",
+                "values": [
+                    "small",
+                    "medium",
+                    "large"
+                ],
+                "description": "系统规模"
+            },
+            "persistence_needs": {
+                "type": "string",
+                "description": "数据持久化需求"
+            }
+        }
+    },
+    "example_prompt": "为以下用例生成系统架构图、组件列表与数据流，输出 PlantUML 和 Mermaid 源码：{use_cases}；非功能需求：{non_functional_requirements}；规模：{scale}。同时列出每个组件的可选技术栈与利弊。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "plantuml": {
+                "type": "string",
+                "description": "PlantUML 架构图源码"
+            },
+            "mermaid": {
+                "type": "string",
+                "description": "Mermaid 架构图源码"
+            },
+            "components": {
+                "type": "array",
+                "items": {
+                    "name": "string",
+                    "responsibilities": "string",
+                    "tech_choices": "array"
+                },
+                "description": "组件列表及技术选型"
+            },
+            "nfr_recommendations": {
+                "type": "string",
+                "description": "非功能需求建议"
+            }
+        }
+    }
+}

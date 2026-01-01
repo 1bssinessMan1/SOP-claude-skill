@@ -1,0 +1,40 @@
+{
+    "intent": "run_security_audit",
+    "description": "生成安全审计报告（威胁建模、敏感数据流、脆弱点、修复优先级、CVE 列表匹配）",
+    "category": "安全",
+    "priority": 12,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "architecture_description"
+        ],
+        "properties": {
+            "architecture_description": {
+                "type": "string",
+                "description": "系统架构描述"
+            },
+            "code_snippets": {
+                "type": "string",
+                "description": "关键代码片段"
+            },
+            "secrets_policy": {
+                "type": "string",
+                "description": "密钥管理策略"
+            }
+        }
+    },
+    "example_prompt": "基于架构描述和代码片段进行安全审计：{architecture_description}，代码样本：{code_snippets}。输出威胁模型（STRIDE）、风险矩阵、修复步骤与优先级，并提供自动化检测建议（SAST/DAST/Secret scanning）。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "risk_report": {
+                "type": "string",
+                "description": "风险报告 markdown"
+            },
+            "remediation_tasks": {
+                "type": "array",
+                "description": "修复任务列表"
+            }
+        }
+    }
+}

@@ -1,0 +1,56 @@
+{
+    "intent": "generate_prd",
+    "description": "从访谈/要点/目标生成完整 PRD（目标、用户画像、功能清单、验收标准、KPI）",
+    "category": "需求分析",
+    "priority": 2,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "product_goals"
+        ],
+        "properties": {
+            "product_goals": {
+                "type": "string",
+                "description": "产品目标描述"
+            },
+            "user_research_notes": {
+                "type": "string",
+                "description": "用户研究摘要"
+            },
+            "constraints": {
+                "type": "string",
+                "description": "项目约束条件"
+            },
+            "priority_method": {
+                "type": "enum",
+                "values": [
+                    "RICE",
+                    "MoSCoW",
+                    "Custom"
+                ],
+                "description": "功能优先级排序方法"
+            }
+        }
+    },
+    "example_prompt": "根据以下信息生成 PRD：目标：{product_goals}；用户研究摘要：{user_research_notes}；约束：{constraints}。使用 {priority_method} 给出功能优先级并生成验收标准与 KPI。输出为 markdown。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "prd_markdown": {
+                "type": "string",
+                "description": "完整的 PRD 文档（markdown 格式）"
+            },
+            "user_stories": {
+                "type": "array",
+                "items": {
+                    "id": "string",
+                    "title": "string",
+                    "description": "string",
+                    "priority": "string",
+                    "acceptance_criteria": "array"
+                },
+                "description": "用户故事列表"
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "intent": "run_static_analysis",
+    "description": "根据仓库/代码片段运行静态分析建议（规则、修复建议、示例命令）。注：模型不执行扫描，只输出集成方案与修复补丁示例",
+    "category": "代码质量",
+    "priority": 10,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "language"
+        ],
+        "properties": {
+            "language": {
+                "type": "string",
+                "description": "编程语言"
+            },
+            "code_snippet_or_repo": {
+                "type": "string",
+                "description": "代码片段或仓库路径"
+            },
+            "ruleset_preferences": {
+                "type": "string",
+                "description": "规则集偏好"
+            }
+        }
+    },
+    "example_prompt": "为以下代码建议静态分析检查项（ESLint/flake8/golangci-lint 等），给出修复建议与示例补丁：{code_snippet_or_repo}。输出 markdown + patch files[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "issues": {
+                "type": "array",
+                "description": "发现的问题列表"
+            },
+            "patches": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "修复补丁列表"
+            }
+        }
+    }
+}

@@ -1,0 +1,115 @@
+{
+    "intent": "init_project",
+    "description": "初始化项目总体骨架与交付清单，生成一份可直接用于后续各模块的项目配置包（目录结构、关键文件列表、初始 PRD 摘要、首个 milestone）",
+    "category": "项目初始化",
+    "priority": 1,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "project_name"
+        ],
+        "properties": {
+            "project_name": {
+                "type": "string",
+                "description": "项目名称"
+            },
+            "description": {
+                "type": "string",
+                "description": "项目描述"
+            },
+            "language": {
+                "type": "string",
+                "description": "编程语言",
+                "examples": [
+                    "nodejs",
+                    "python",
+                    "go",
+                    "java"
+                ]
+            },
+            "framework": {
+                "type": "string",
+                "description": "开发框架"
+            },
+            "database": {
+                "type": "string",
+                "description": "数据库类型",
+                "examples": [
+                    "postgresql",
+                    "mysql",
+                    "mongodb",
+                    "redis"
+                ]
+            },
+            "deployment_target": {
+                "type": "string",
+                "description": "部署目标",
+                "examples": [
+                    "kubernetes",
+                    "heroku",
+                    "aws-lambda",
+                    "docker-compose"
+                ]
+            },
+            "project_scale": {
+                "type": "enum",
+                "values": [
+                    "small",
+                    "medium",
+                    "large"
+                ],
+                "description": "项目规模"
+            },
+            "compliance": {
+                "type": "array",
+                "items": "string",
+                "description": "合规要求",
+                "examples": [
+                    "gdpr",
+                    "pci",
+                    "hipaa",
+                    "none"
+                ]
+            }
+        }
+    },
+    "example_prompt": "请为项目 {project_name} 初始化项目骨架。项目描述：{description}。技术栈：{language}/{framework}，数据库：{database}，部署：{deployment_target}。按 project_scale 给出目录结构、必备文件（README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT）、初始 PRD 摘要、milestone 与初始 issue 列表。输出 machine_readable JSON 包含 files: [{path, content}], and summary_markdown.",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "生成的文件列表"
+            },
+            "summary_markdown": {
+                "type": "string",
+                "description": "项目摘要 markdown"
+            }
+        }
+    },
+    "output_example": {
+        "files": [
+            {
+                "path": "README.md",
+                "content": "# My Project\n\n## Description\nProject description here..."
+            },
+            {
+                "path": "LICENSE",
+                "content": "MIT License..."
+            },
+            {
+                "path": "CONTRIBUTING.md",
+                "content": "# Contributing Guidelines..."
+            },
+            {
+                "path": "CODE_OF_CONDUCT.md",
+                "content": "# Code of Conduct..."
+            }
+        ],
+        "summary_markdown": "## 项目初始化完成\n\n- 项目名称: my-project\n- 技术栈: nodejs/express\n- 数据库: postgresql\n- 部署目标: kubernetes"
+    }
+}

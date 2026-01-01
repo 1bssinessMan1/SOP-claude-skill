@@ -1,0 +1,49 @@
+{
+    "intent": "scaffold_module",
+    "description": "根据用户故事/接口生成模块样板代码（含接口、实现骨架、单元测试、README）",
+    "category": "代码生成",
+    "priority": 8,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "module_name",
+            "language"
+        ],
+        "properties": {
+            "module_name": {
+                "type": "string",
+                "description": "模块名称"
+            },
+            "language": {
+                "type": "string",
+                "description": "编程语言"
+            },
+            "framework": {
+                "type": "string",
+                "description": "开发框架"
+            },
+            "responsibilities": {
+                "type": "string",
+                "description": "模块职责描述"
+            },
+            "api_spec": {
+                "type": "object",
+                "description": "可选的 API 规范"
+            }
+        }
+    },
+    "example_prompt": "为模块 {module_name} 生成样板代码（{language}/{framework}），职责：{responsibilities}。如提供 api_spec，请据此生成接口与测试。输出 files[].",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "files": {
+                "type": "array",
+                "items": {
+                    "path": "string",
+                    "content": "string"
+                },
+                "description": "模块文件列表"
+            }
+        }
+    }
+}

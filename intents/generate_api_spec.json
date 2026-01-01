@@ -1,0 +1,46 @@
+{
+    "intent": "generate_api_spec",
+    "description": "根据用例生成 OpenAPI 3.0 规范、示例请求/响应、鉴权与错误码定义",
+    "category": "API 设计",
+    "priority": 4,
+    "input_schema": {
+        "type": "object",
+        "required": [
+            "endpoints_description"
+        ],
+        "properties": {
+            "endpoints_description": {
+                "type": "string",
+                "description": "端点需求描述"
+            },
+            "auth_scheme": {
+                "type": "enum",
+                "values": [
+                    "none",
+                    "jwt",
+                    "oauth2",
+                    "api_key"
+                ],
+                "description": "鉴权方案"
+            },
+            "models": {
+                "type": "object",
+                "description": "可选的数据模型 JSON schema"
+            }
+        }
+    },
+    "example_prompt": "为下列端点需求生成 OpenAPI 3.0 文档：{endpoints_description}。鉴权：{auth_scheme}。使用 models（如果提供）作为数据模型。输出 machine_readable 为 openapi.json，同时给出 markdown 概览。",
+    "output_format": {
+        "type": "object",
+        "properties": {
+            "openapi": {
+                "type": "object",
+                "description": "OpenAPI 3.0 规范 JSON"
+            },
+            "overview_markdown": {
+                "type": "string",
+                "description": "API 概览 markdown"
+            }
+        }
+    }
+}
